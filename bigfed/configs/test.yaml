@@ -1,0 +1,53 @@
+# Quick Test Configuration for BiG-Fed - Corrected Version
+# This is a minimal configuration for testing the corrections
+
+experiment:
+  name: "bigfed_corrected_test"
+  seed: 42
+  device: "auto"
+  num_runs: 1
+
+data:
+  dataset: "mnist"
+  data_dir: "./data/raw"
+  num_clients: 10  # Reduced for quick testing
+  partition:
+    method: "iid"  # IID is faster for testing
+    alpha: 0.5
+
+model:
+  name: "cnn"
+  num_classes: 10
+
+fl:
+  num_servers: 3  # Reduced for quick testing - easier to see assignment variation
+  num_rounds: 10  # 10 rounds to verify corrections
+  local_epochs: 1  # Reduced for quick testing
+  batch_size: 64
+  learning_rate: 0.01
+  optimizer: "sgd"
+  momentum: 0.9
+
+byzantine:
+  client:
+    num_byzantine: 0
+    attack_type: "none"
+    attack_params: {}
+  server:
+    num_byzantine: 0
+    attack_type: "none"
+    attack_params: {}
+
+defense:
+  aggregator:
+    name: "fedavg"
+    params: {}
+  validator:
+    name: "none"
+    params: {}
+
+logging:
+  level: "INFO"
+  save_dir: "./results"
+  save_model: false
+  log_interval: 1  # Log every round for testing

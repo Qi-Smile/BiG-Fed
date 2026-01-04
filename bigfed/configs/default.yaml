@@ -1,0 +1,67 @@
+# BiG-Fed Default Configuration
+
+# Experiment basic settings
+experiment:
+  name: "bigfed_exp"
+  seed: 42
+  device: "auto"  # cuda / cpu / auto
+  num_runs: 1     # Number of repeated experiments
+
+# Data configuration
+data:
+  dataset: "mnist"  # mnist / cifar10
+  data_dir: "./data/raw"
+  num_clients: 50
+  # Non-IID configuration
+  partition:
+    method: "dirichlet"  # dirichlet / iid
+    alpha: 0.5           # Dirichlet parameter, smaller = more heterogeneous
+
+# Model configuration
+model:
+  name: "cnn"  # cnn / resnet18
+  num_classes: 10
+
+# Federated learning configuration
+fl:
+  num_servers: 5
+  num_rounds: 50
+  local_epochs: 5
+  batch_size: 64
+  learning_rate: 0.01
+  optimizer: "sgd"
+  momentum: 0.9
+
+# Byzantine configuration
+byzantine:
+  # Byzantine clients
+  client:
+    num_byzantine: 0            # Number of Byzantine clients
+    attack_type: "none"         # none / sign_flip / gaussian / min_max
+    attack_params: {}           # Attack-specific parameters
+  # Byzantine servers
+  server:
+    num_byzantine: 0            # Number of Byzantine servers
+    attack_type: "none"         # none / sign_flip / noise / isolation
+    attack_params: {}
+
+# Defense configuration
+defense:
+  # Server-side aggregation
+  aggregator:
+    name: "fedavg"              # fedavg / krum / median / trimmed_mean
+    params: {}
+  # Client-side validation
+  validator:
+    name: "none"                # none / adaptive_threshold
+    params:
+      gamma_0: 0.3
+      kappa: 0.5
+      gamma_min: 0.05
+
+# Logging configuration
+logging:
+  level: "INFO"
+  save_dir: "./results"
+  save_model: false
+  log_interval: 10              # Log every N rounds

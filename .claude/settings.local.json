@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(python:*)",
+      "Bash(pip install:*)",
+      "Bash(ls -la \"c:\\\\Users\\\\齐森茂\\\\Desktop\\\\TDSC New FL\\\\bigfed\\\\defenses\"\" 2>/dev/null || echo \"Directory listing failed \")",
+      "Bash(findstr:*)",
+      "Bash(python main.py:*)",
+      "Bash(git init:*)",
+      "Bash(git add:*)",
+      "Bash(git reset:*)"
+    ]
+  }
+}
